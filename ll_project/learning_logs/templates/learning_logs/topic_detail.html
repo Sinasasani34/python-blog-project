@@ -1,0 +1,20 @@
+{% extends 'learning_logs/base.html' %}
+
+{% block content %}
+  <h1>{{ topic.text }}</h1>
+
+  {% comment %} نمایش ورودی‌های مربوط به این تاپیک {% endcomment %}
+  <div class="mt-4">
+    {% for entry in entries %}
+      <div class="card mb-3">
+        <h4 class="card-header">
+          {{ entry.date_added|date:'M d, Y H:i' }}
+          <span class="float-end">{{ entry.text|linebreaks }}</span>
+        </h4>
+      </div>
+    {% empty %}
+      <p>هنوز هیچ ورودی برای این تاپیک اضافه نشده است.</p>
+    {% endfor %}
+  </div>
+
+{% endblock content %}

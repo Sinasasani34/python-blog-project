@@ -1,0 +1,23 @@
+for using django first create a Virtual Enviernment
+=> python -m venv ll_env
+
+
+active Virtual system
+source ll_env/scripts/activate
+
+install django
+pip install django
+
+create a project django
+python -m django startproject ll_project
+
+
+create db
+python manage.py migrate
+
+add migration
+    python manage.py makemigrations learning_logs
+
+
+run server project
+python manage.py runserver

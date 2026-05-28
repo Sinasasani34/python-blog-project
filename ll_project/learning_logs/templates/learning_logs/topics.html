@@ -1,0 +1,24 @@
+    {% extends 'learning_logs/base.html' %}
+
+    {% block content %}
+      <h1>Topics</h1>
+
+      <ul class="list-group">
+        {% for topic in topics %}
+          <li class="list-group-item">
+            <a href="{% url 'learning_logs:topic_detail' topic.id %}">
+              {{ topic.text }}
+            </a>
+            {# این لینک باید درون حلقه باشد تا topic.id معتبر باشد #}
+            <a href="{% url 'learning_logs:new_entry' topic.id %}">       Add a new entry</a>
+          </li>
+        {% empty %}
+          <li>هنوز هیچ تاپیکی ایجاد نشده است.</li>
+        {% endfor %}
+      </ul>
+      <a href="{% url 'learning_logs:new_topic' %}">add a new topic: </a>
+
+      {# این لینک پایینی ممکن است باعث مشکل شود اگر topics خالی باشد #}
+      {# {% url 'learning_logs:new_entry' topic.id %} #}
+
+    {% endblock content %}

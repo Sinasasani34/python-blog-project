@@ -10,6 +10,9 @@
         <h4 class="card-header">
           {{ entry.date_added|date:'M d, Y H:i' }}
           <span class="float-end">{{ entry.text|linebreaks }}</span>
+          <p>
+            <a href="{% url 'learning_logs:edit_entry' entry.id %}">Edit entry</a>
+          </p>
         </h4>
       </div>
     {% empty %}

@@ -15,4 +15,5 @@ urlpatterns = [
     path("topics/<int:topic_id>/", views.topic_detail, name="topic_detail"),
     path("new_entry/<int:topic_id>/", views.new_entry, name="new_entry"),
     path("topics/<int:topic_id>/", views.topic, name="topic"),
+    path("edit_entry/<int:entry_id>/", views.edit_entry, name="edit_entry")
 ]

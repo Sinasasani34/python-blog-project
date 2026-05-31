@@ -7,12 +7,20 @@
   </head>
   <body>
     {% extends 'learning_logs/base.html' %}
-    <p>learning Logs</p>
-    {% block content %}
-    <p>
-      Lorem ipsum dolor sit amet consectetur, adipisicing elit. Reprehenderit at
-      totam dignissimos libero perferendis eius.
-    </p>
-    {% endblock content %}
+    {% block page_header %}
+    <div class="p-3 mb-4 bg-light border rounded-3">
+      <div class="container-fluid py-4">
+        <h1 class="display-3">Track your Learning</h1>
+
+        <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Mollitia, 
+          sequi eos quas repellendus necessitatibus quidem, 
+          esse expedita at debitis atque tempora voluptatum velit
+          fugit id aperiam temporibus accusantium fuga et?
+        </p>
+
+        <a class="btn btn-primary btn-lg mt-1" href="{% url 'accounts:register' %}">Register &raquo;</a>
+      </div>
+    </div>
+    {% endblock page_header %}
   </body>
 </html>

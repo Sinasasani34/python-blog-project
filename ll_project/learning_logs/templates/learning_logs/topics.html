@@ -1,11 +1,12 @@
     {% extends 'learning_logs/base.html' %}
-
-    {% block content %}
+    {% block page_header %}
       <h1>Topics</h1>
+    {% endblock page_header %}
+    {% block content %}
 
-      <ul class="list-group">
+      <ul class="list-group border-bottom pb-2 mb-4">
         {% for topic in topics %}
-          <li class="list-group-item">
+          <li class="list-group-item border-0">
             <a href="{% url 'learning_logs:topic_detail' topic.id %}">
               {{ topic.text }}
             </a>
@@ -13,7 +14,7 @@
             <a href="{% url 'learning_logs:new_entry' topic.id %}">       Add a new entry</a>
           </li>
         {% empty %}
-          <li>هنوز هیچ تاپیکی ایجاد نشده است.</li>
+          <li class="list-group-item border-0">هنوز هیچ تاپیکی ایجاد نشده است.</li>
         {% endfor %}
       </ul>
       <a href="{% url 'learning_logs:new_topic' %}">add a new topic: </a>

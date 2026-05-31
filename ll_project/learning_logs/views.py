@@ -8,13 +8,6 @@ from .forms import TopicForm, EntryForm
 def index(request):
     return render(request, "learning_logs/index.html")
 
-
-# def topics(request, topic_id):
-#     topic = get_object_or_404(Topic, id=topic_id)
-#     entries = topic.entry_set.order_by('-date_added')
-#     context = {'topic': topic, 'entries': entries}
-#     return render(request, 'learning_logs/topics.html', context)
-
 @login_required
 def topics(request):
     all_topics = Topic.objects.filter(owner=request.user).order_by('date_added')
